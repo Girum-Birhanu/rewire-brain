@@ -275,7 +275,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             children: [
               const Row(
                 children: [
-                  const Icon(Icons.verified_user_rounded, size: 18, color: AppColors.accent),
+                  Icon(Icons.verified_user_rounded, size: 18, color: AppColors.accent),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(

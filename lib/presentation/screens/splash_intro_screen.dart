@@ -23,18 +23,18 @@ class _SplashIntroScreenState extends State<SplashIntroScreen> {
       image: 'assets/splash/splash1.png',
       title: 'Your Brain Can Change',
       subtitle:
-          'That overwhelmed feeling? It\'s not permanent.\n'
+          'That overwhelmed feeling is not permanent.\n'
           'Every time you choose differently, your brain\n'
-          'literally rewires itself. Science proves it. 🧠',
+          'literally rewires itself. Science proves it.',
       bg: Color(0xFFE8EAF0), // light blue-grey matching image bg
     ),
     _Slide(
       image: 'assets/splash/splash2.png',
       title: 'You Are Not Alone',
       subtitle:
-          'Thousands of people just like you are on this\n'
-          'journey right now. Together we rise,\n'
-          'together we win. You\'ve got this! 👏',
+          'Thousands of people are on this\n'
+          'recovery journey right now. Together we rise,\n'
+          'together we win. You have got this.',
       bg: Color(0xFFFBEDE3), // warm peach matching image bg
     ),
     _Slide(
@@ -43,7 +43,7 @@ class _SplashIntroScreenState extends State<SplashIntroScreen> {
       subtitle:
           'Break free from what holds you back.\n'
           'A calmer, clearer, stronger you is waiting.\n'
-          'One day at a time. ❤️',
+          'One day at a time.',
       bg: Color(0xFFF2F0F0), // light grey matching image bg
     ),
   ];
@@ -143,7 +143,7 @@ class _SplashIntroScreenState extends State<SplashIntroScreen> {
                       ),
                       child: Text(
                         _page == _slides.length - 1
-                            ? "Let's Start! "
+                            ? 'Get Started'
                             : 'Next →',
                         style: const TextStyle(
                           fontSize: 18,
@@ -196,7 +196,7 @@ class _SlidePage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     child: const Center(
-                      child: Text('🧠', style: TextStyle(fontSize: 100)),
+                      child: Icon(Icons.psychology_rounded, size: 80, color: AppColors.accent),
                     ),
                   ),
                 ),

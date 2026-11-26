@@ -74,7 +74,7 @@ class PatternsScreen extends ConsumerWidget {
             children: [
               const Row(
                 children: [
-                  const Icon(Icons.lightbulb_outline_rounded, size: 20, color: AppColors.accent),
+                  Icon(Icons.lightbulb_outline_rounded, size: 20, color: AppColors.accent),
                   SizedBox(width: 8),
                   Text(
                     'Your Main Pattern',
@@ -129,7 +129,7 @@ class PatternsScreen extends ConsumerWidget {
             children: [
               const Row(
                 children: [
-                  const Icon(Icons.verified_user_rounded, size: 20, color: AppColors.accent),
+                  Icon(Icons.verified_user_rounded, size: 20, color: AppColors.accent),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(
