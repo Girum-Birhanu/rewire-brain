@@ -31,7 +31,7 @@ class PatternsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('📊 My Patterns', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                  const Text('My Patterns', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                   Text(
                     'What\'s triggering you? Let\'s find out.',
                     style: TextStyle(fontSize: 13, color: AppColors.ink45),
@@ -74,7 +74,7 @@ class PatternsScreen extends ConsumerWidget {
             children: [
               const Row(
                 children: [
-                  Text('💡', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.lightbulb_outline_rounded, size: 20, color: AppColors.accent),
                   SizedBox(width: 8),
                   Text(
                     'Your Main Pattern',
@@ -98,7 +98,7 @@ class PatternsScreen extends ConsumerWidget {
 
         // ── Preceding Activities ─────────────────────────────────────
         _rankedBarCard(
-          emoji: '📱',
+          emoji: 'phone',
           title: 'What you were doing before setbacks',
           subtitle: 'These activities often lead to urges',
           rows: summary.topActivities,
@@ -108,7 +108,7 @@ class PatternsScreen extends ConsumerWidget {
 
         // ── Music Context ─────────────────────────────────────────────
         _rankedBarCard(
-          emoji: '🎵',
+          emoji: 'music',
           title: 'Music playing before setbacks',
           subtitle: 'Certain music types can trigger urges',
           rows: summary.topMusicMoods,
@@ -129,7 +129,7 @@ class PatternsScreen extends ConsumerWidget {
             children: [
               const Row(
                 children: [
-                  Text('🛡️', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.verified_user_rounded, size: 20, color: AppColors.accent),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -150,7 +150,7 @@ class PatternsScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: _rateCard(
-                      emoji: '📖🙏',
+                      emoji: 'book',
                       label: 'With Bible or Prayer',
                       value: summary.withSpiritualResistPct != null
                           ? '${summary.withSpiritualResistPct}%'
@@ -162,7 +162,7 @@ class PatternsScreen extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _rateCard(
-                      emoji: '📵',
+                      emoji: 'block',
                       label: 'Without Either',
                       value: summary.withoutSpiritualResistPct != null
                           ? '${summary.withoutSpiritualResistPct}%'
@@ -220,11 +220,11 @@ class PatternsScreen extends ConsumerWidget {
                   final col = count == 0
                       ? AppColors.thermalCool
                       : AppColors.thermalColorForHeat(heat);
-                  final timeEmojis = {
-                    'Morning': '🌅',
-                    'Afternoon': '☀️',
-                    'Evening': '🌆',
-                    'Late Night': '🌙',
+                  final timeIcons = {
+                    'Morning': Icons.wb_sunny_rounded,
+                    'Afternoon': Icons.light_mode_rounded,
+                    'Evening': Icons.wb_twilight_rounded,
+                    'Late Night': Icons.nights_stay_rounded,
                   };
                   return Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -235,7 +235,7 @@ class PatternsScreen extends ConsumerWidget {
                     ),
                     child: Row(
                       children: [
-                        Text(timeEmojis[w] ?? '🕐', style: const TextStyle(fontSize: 18)),
+                        Icon(timeIcons[w] ?? Icons.access_time_rounded, size: 18, color: col),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -277,7 +277,7 @@ class PatternsScreen extends ConsumerWidget {
           ),
           child: Row(
             children: [
-              const Text('🗑️', style: TextStyle(fontSize: 22)),
+              const Icon(Icons.delete_outline_rounded, size: 22, color: Color(0xFFE63946)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -341,6 +341,10 @@ class PatternsScreen extends ConsumerWidget {
     required List<RankedCount> rows,
     required int totalFalls,
   }) {
+    final iconMap = {
+      'phone': Icons.smartphone_rounded,
+      'music': Icons.headphones_rounded,
+    };
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -353,7 +357,7 @@ class PatternsScreen extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 20)),
+              Icon(iconMap[emoji] ?? Icons.bar_chart_rounded, size: 20, color: AppColors.accent),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(
@@ -371,7 +375,7 @@ class PatternsScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                'No setbacks logged yet — keep it up! 🎉',
+                'No setbacks logged yet — keep going!',
                 style: TextStyle(fontSize: 13, color: AppColors.ink45),
               ),
             )
@@ -425,6 +429,10 @@ class PatternsScreen extends ConsumerWidget {
     required String sublabel,
     required bool accented,
   }) {
+    final iconMap = {
+      'book': Icons.auto_stories_rounded,
+      'block': Icons.block_rounded,
+    };
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -435,7 +443,7 @@ class PatternsScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 20)),
+          Icon(iconMap[emoji] ?? Icons.info_outline_rounded, size: 20, color: accented ? AppColors.accent : AppColors.ink45),
           const SizedBox(height: 6),
           Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
           Text(sublabel, style: TextStyle(fontSize: 10.5, color: AppColors.ink45)),

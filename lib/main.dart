@@ -7,6 +7,7 @@ import 'data/local/app_database.dart';
 import 'presentation/providers/app_providers.dart';
 import 'presentation/screens/home_shell.dart';
 import 'presentation/screens/onboarding_screen.dart';
+import 'presentation/screens/splash_intro_screen.dart';
 import 'presentation/screens/stealth_lock_overlay.dart';
 
 Future<void> main() async {
@@ -34,6 +35,8 @@ class NorthStarApp extends ConsumerStatefulWidget {
 
 class _NorthStarAppState extends ConsumerState<NorthStarApp>
     with WidgetsBindingObserver {
+  bool _splashDone = false;
+
   @override
   void initState() {
     super.initState();
@@ -59,11 +62,23 @@ class _NorthStarAppState extends ConsumerState<NorthStarApp>
 
   @override
   Widget build(BuildContext context) {
+    // Show the 3-page illustrated splash on very first launch.
+    if (!_splashDone) {
+      return MaterialApp(
+        title: 'Rewire Brain',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(),
+        home: SplashIntroScreen(
+          onDone: () => setState(() => _splashDone = true),
+        ),
+      );
+    }
+
     final profileAsync = ref.watch(habitProfileProvider);
     final isLocked = ref.watch(privacyLockedProvider);
 
     return MaterialApp(
-      title: 'North Star',
+      title: 'Rewire Brain',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       home: Stack(

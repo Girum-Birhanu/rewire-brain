@@ -53,9 +53,9 @@ class _SosPauseScreenState extends State<SosPauseScreen> {
     final bool done = _secondsLeft == 0;
 
     final phaseData = [
-      {'label': 'Breathe In 😤', 'color': AppColors.accent, 'icon': '👃'},
-      {'label': 'Hold 🤐', 'color': AppColors.thermalWarm, 'icon': '✋'},
-      {'label': 'Breathe Out 😮‍💨', 'color': AppColors.thermalCool, 'icon': '💨'},
+      {'label': 'Breathe In', 'color': AppColors.accent, 'icon': Icons.air_rounded},
+      {'label': 'Hold', 'color': AppColors.thermalWarm, 'icon': Icons.pause_circle_outline_rounded},
+      {'label': 'Breathe Out', 'color': AppColors.thermalCool, 'icon': Icons.wind_power_rounded},
     ];
 
     final currentPhase = done ? null : phaseData[_phaseIndex];
@@ -74,7 +74,7 @@ class _SosPauseScreenState extends State<SosPauseScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
-          '😮‍💨 Calm Down Exercise',
+          'Calm Down Exercise',
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
@@ -94,8 +94,8 @@ class _SosPauseScreenState extends State<SosPauseScreen> {
                 ),
                 child: Text(
                   done
-                      ? '🎉 You made it through! Urges always pass. You\'re stronger than you think.'
-                      : '👆 Follow the circle. Breathe along with it. The urge will fade.',
+                      ? 'You made it through! Urges always pass. You\'re stronger than you think.'
+                      : 'Follow the circle. Breathe along with it. The urge will fade.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, height: 1.5),
                 ),
@@ -120,13 +120,14 @@ class _SosPauseScreenState extends State<SosPauseScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       if (done) ...[
-                        const Text('🏆', style: TextStyle(fontSize: 48)),
+                        const Icon(Icons.emoji_events_rounded, size: 48, color: AppColors.accent),
                         const SizedBox(height: 4),
                         const Text('Done!', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                       ] else ...[
-                        Text(
-                          currentPhase!['icon'] as String,
-                          style: const TextStyle(fontSize: 36),
+                        Icon(
+                          currentPhase!['icon'] as IconData,
+                          size: 36,
+                          color: circleColor,
                         ),
                         const SizedBox(height: 6),
                         Text(

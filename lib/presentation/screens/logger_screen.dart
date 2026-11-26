@@ -136,7 +136,7 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('🏆', style: TextStyle(fontSize: 60)),
+              const Icon(Icons.emoji_events_rounded, size: 60, color: AppColors.accent),
               const SizedBox(height: 12),
               const Text('You resisted!', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
@@ -275,7 +275,20 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
   // ── Step 2: How strong was the urge? ─────────────────────────────
   Widget _buildStep2() {
     final labels = ['Very weak', 'Weak', 'Medium', 'Strong', 'Overwhelming'];
-    final emojis = ['😌', '😐', '😬', '😤', '🔥'];
+    final icons = [
+      Icons.sentiment_very_satisfied_rounded,
+      Icons.sentiment_satisfied_rounded,
+      Icons.sentiment_neutral_rounded,
+      Icons.sentiment_dissatisfied_rounded,
+      Icons.sentiment_very_dissatisfied_rounded,
+    ];
+    final iconColors = [
+      AppColors.thermalCalm,
+      AppColors.thermalCalm,
+      AppColors.thermalWarm,
+      AppColors.thermalHot,
+      AppColors.thermalHot,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
       child: Column(
@@ -284,7 +297,7 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
           const Text('How strong\nwas the urge?', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
           const SizedBox(height: 40),
           Center(
-            child: Text(emojis[_intensity - 1], style: const TextStyle(fontSize: 72)),
+            child: Icon(icons[_intensity - 1], size: 72, color: iconColors[_intensity - 1]),
           ),
           Center(
             child: Padding(
@@ -453,7 +466,12 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
           const SizedBox(height: 14),
           Row(
             children: PatternSummary.timeWindows.map((w) {
-              final icons = {'Morning': '🌅', 'Afternoon': '☀️', 'Evening': '🌆', 'Late Night': '🌙'};
+              final timeIcons = {
+                'Morning': Icons.wb_sunny_rounded,
+                'Afternoon': Icons.light_mode_rounded,
+                'Evening': Icons.wb_twilight_rounded,
+                'Late Night': Icons.nights_stay_rounded,
+              };
               final sel = _timeWindow == w;
               return Expanded(
                 child: GestureDetector(
@@ -472,7 +490,7 @@ class _LoggerScreenState extends ConsumerState<LoggerScreen> {
                     ),
                     child: Column(
                       children: [
-                        Text(icons[w] ?? '🕐', style: const TextStyle(fontSize: 22)),
+                        Icon(timeIcons[w] ?? Icons.access_time_rounded, size: 22, color: sel ? AppColors.accent : AppColors.ink70),
                         const SizedBox(height: 4),
                         Text(
                           w,

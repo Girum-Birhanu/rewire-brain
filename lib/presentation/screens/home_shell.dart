@@ -56,7 +56,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               if (flagged) ...[
                 const SizedBox(height: 8),
                 const Text(
-                  '⚠️ That name is too obvious. Try something neutral like "North Star".',
+                  'That name is too obvious. Try something neutral like "North Star".',
                   style: TextStyle(fontSize: 12, color: AppColors.accent),
                 ),
               ],
@@ -125,7 +125,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                       style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      'Private & Offline 🔒',
+                      'Private & Offline',
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 10.5, color: AppColors.ink45),
                     ),

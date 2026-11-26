@@ -44,7 +44,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     // Human-friendly streak message
     String streakMessage;
     if (streakDays == 0) {
-      streakMessage = 'Start your streak today! 💪';
+      streakMessage = 'Start your streak today — you can do it!';
     } else if (streakDays == 1) {
       streakMessage = 'Great start — Day 1! Keep going!';
     } else if (streakDays < 7) {
@@ -52,7 +52,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     } else if (streakDays < 30) {
       streakMessage = '$streakDays days! That\'s amazing progress!';
     } else {
-      streakMessage = '$streakDays days! You\'re a champion! 🏆';
+      streakMessage = '$streakDays days! Incredible willpower.';
     }
 
     return ListView(
@@ -75,7 +75,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             children: [
               Row(
                 children: [
-                  const Text('⭐', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.timeline_rounded, size: 20, color: AppColors.accent),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -142,13 +142,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _simpleStatCard(
-                          emoji: '🔥',
+                          icon: Icons.local_fire_department_rounded,
+                          iconColor: AppColors.thermalHot,
                           label: 'Current Streak',
                           value: '$streakDays days',
                         ),
                         const SizedBox(height: 10),
                         _simpleStatCard(
-                          emoji: '✊',
+                          icon: Icons.shield_rounded,
+                          iconColor: AppColors.accent,
                           label: 'Urges Beaten',
                           value: '$resistedCount times',
                         ),
@@ -273,7 +275,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             children: [
               const Row(
                 children: [
-                  Text('🛡️', style: TextStyle(fontSize: 18)),
+                  const Icon(Icons.verified_user_rounded, size: 18, color: AppColors.accent),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -340,7 +342,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
-                    '📋 Recent Entries',
+                    'Recent Entries',
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                   ),
                   Text(
@@ -376,8 +378,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ...logs.take(5).map((log) {
                   final isResisted = log.outcome == 'resisted';
                   final anchors = [
-                    if (log.readingBible) '📖 Bible',
-                    if (log.praying) '🙏 Prayer',
+                    if (log.readingBible) 'Bible',
+                    if (log.praying) 'Prayer',
                   ].join('  ');
                   return Container(
                     margin: const EdgeInsets.only(bottom: 10),
@@ -394,7 +396,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       children: [
                         Row(
                           children: [
-                            Text(isResisted ? '✅' : '⚠️', style: const TextStyle(fontSize: 16)),
+                            Icon(isResisted ? Icons.check_circle_rounded : Icons.warning_amber_rounded, size: 16, color: isResisted ? AppColors.accent : AppColors.thermalHot),
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
@@ -442,7 +444,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  Widget _simpleStatCard({required String emoji, required String label, required String value}) {
+  Widget _simpleStatCard({required IconData icon, required Color iconColor, required String label, required String value}) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -453,7 +455,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       ),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
+          Icon(icon, size: 20, color: iconColor),
           const SizedBox(width: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -493,7 +495,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             Text(title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: active ? AppColors.ink : AppColors.ink70), textAlign: TextAlign.center),
             const SizedBox(height: 2),
             Text(
-              active ? '✅ Done' : 'Tap to mark',
+              active ? 'Completed' : 'Tap to mark',
               style: TextStyle(
                 fontSize: 11,
                 color: active ? AppColors.accent : AppColors.ink45,

@@ -28,3 +28,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/splash/splash1.png
+    - assets/splash/splash2.png
+    - assets/splash/splash3.png
